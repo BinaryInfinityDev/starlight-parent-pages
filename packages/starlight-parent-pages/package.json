@@ -1,0 +1,47 @@
+{
+  "name": "@binary-infinity-dev/starlight-parent-pages",
+  "version": "0.1.0",
+  "description": "Starlight plugin that lets a page be the parent of other pages in the sidebar.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./components/ParentPages.astro": "./components/ParentPages.astro",
+    "./overrides/Sidebar.astro": "./overrides/Sidebar.astro",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.ts",
+    "components",
+    "libs",
+    "overrides"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "starlight",
+    "starlight-plugin",
+    "astro",
+    "withastro",
+    "documentation",
+    "sidebar",
+    "navigation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BinaryInfinityDev/starlight-parent-pages.git",
+    "directory": "packages/starlight-parent-pages"
+  },
+  "homepage": "https://github.com/BinaryInfinityDev/starlight-parent-pages#readme",
+  "bugs": "https://github.com/BinaryInfinityDev/starlight-parent-pages/issues",
+  "dependencies": {
+    "@types/hast": "^3.0.4",
+    "hast-util-from-html": "^2.0.3",
+    "hast-util-to-html": "^9.0.5",
+    "unist-util-visit-parents": "^6.0.1"
+  },
+  "peerDependencies": {
+    "@astrojs/starlight": ">=0.43.0"
+  }
+}
