@@ -1,0 +1,62 @@
+---
+// Renders whatever sidebar it is given, then makes each marked parent page the heading of its group.
+// Wrap any sidebar in it: <ParentPages><Sidebar /></ParentPages>
+import { nestParentPages } from "../libs/nest-parent-pages";
+
+const html = nestParentPages(await Astro.slots.render("default"));
+---
+
+<Fragment set:html={html} />
+
+<script>
+  // The parent page's link sits beside the caret, not inside the <summary>, so the browser treats the two apart:
+  // the link opens the page and leaves the list under it as it was, and the caret expands or collapses the list.
+  // The one rule added here: a click on the parent page you are already on expands or collapses its list.
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest("li.parent-page > a");
+    if (!link || link.getAttribute("aria-current") !== "page") return;
+    const summary = link.parentElement?.querySelector<HTMLElement>(":scope > details > summary");
+    if (!summary) return;
+    event.preventDefault();
+    // Toggle by clicking the caret's <summary> rather than setting `open` directly: Starlight records a list's
+    // open or closed state from clicks on its <summary>, and that record is what the next page restores.
+    summary.click();
+  });
+</script>
+
+<style is:global>
+  /* The parent page's link fills the row. The <summary>, now only the caret, sits over the end of that row. */
+  li.parent-page {
+    position: relative;
+  }
+  li.parent-page > a {
+    padding-inline-end: calc(1.25rem + 2 * var(--sl-sidebar-item-padding-inline));
+  }
+  li.parent-page > details > summary {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    box-sizing: border-box;
+    /* As tall as a one-line link: line-height 1.4 plus 0.3em of padding above and below. */
+    height: 2em;
+    padding-block: 0;
+  }
+  li.parent-page > a.large + details > summary {
+    font-size: var(--sl-text-lg);
+  }
+  /* On the current page the link has a filled background, so the caret takes the link's text colour. */
+  li.parent-page > a[aria-current="page"] + details > summary {
+    color: var(--sl-color-text-invert);
+  }
+  @media (min-width: 50rem) {
+    li.parent-page > details > summary {
+      font-size: var(--sl-text-sm);
+    }
+    li.parent-page > a.large + details > summary {
+      font-size: var(--sl-text-base);
+    }
+  }
+</style>
