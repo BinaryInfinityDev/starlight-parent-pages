@@ -13,7 +13,10 @@ error messages and in the repo, stays `starlight-parent-pages`.
 
 - **Never merge.** Do not merge a pull request, enable auto-merge, or merge any branch into `main`.
 - **Never push to `main`.** Work goes on a branch and reaches `main` only through a pull request that Shawn merges.
-- **Never publish.** Do not run `npm publish`, create a release or tag a version unless Shawn asks for that release.
+- **Never publish.** Do not run `npm publish` or `npm stage publish`, create a GitHub Release, push a tag or approve a
+  staged version. A release is Shawn's to make: he publishes a GitHub Release, `.github/workflows/release.yaml` stages
+  the version on npm, and he approves it there. Preparing a release (the version bump, on a pull request) is fine when
+  he asks for it.
 - **Report accurately.** Never write "I merged". If a PR is merged, say that it was merged on GitHub.
 
 ## Commands
@@ -26,6 +29,9 @@ npm run test:unit    # Vitest
 npm run test:e2e     # builds the demo, then Playwright (PW_CHANNEL=chrome uses an installed Chrome)
 npm run format       # Prettier, including .astro files
 ```
+
+Releasing is described in `README.md` ("Releasing"). npm identifies the release workflow by its filename, so
+`release.yaml` must not be renamed without changing the trusted publisher on npm.
 
 ## How the Plugin Works
 
