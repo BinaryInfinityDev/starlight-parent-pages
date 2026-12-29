@@ -47,6 +47,16 @@ test.describe("structure", () => {
     await expect(sidebarLink(page, PLAIN)).toHaveText("Plain Page");
   });
 
+  test("an item with the marker set to false stays an ordinary item", async ({ page }) => {
+    await page.goto(OTHER);
+    // "Plain Page" is the first item of "Examples" and carries `"data-parent-page": false` in the demo's config.
+    const examples = page.locator("nav.sidebar li:not(.parent-page) > details", {
+      has: page.locator("> summary .group-label", { hasText: "Examples" }),
+    });
+    await expect(examples.locator(`> ul > li > a[href="${PLAIN}"]`)).toHaveText("Plain Page");
+    await expect(page.locator("nav.sidebar li.parent-page")).toHaveCount(2);
+  });
+
   test("the caret lines up with the link's row and with other carets", async ({ page }) => {
     await page.goto(OTHER);
     const fruit = parent(page, FRUIT);

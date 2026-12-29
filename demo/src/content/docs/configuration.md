@@ -5,6 +5,16 @@ description: How to mark a parent page, and the rules the sidebar config has to 
 
 This page is itself a parent page. Its entry in the sidebar is a link, and two pages sit under it.
 
+:::note
+
+The feature is turned on for this page with the `data-parent-page` attribute on its sidebar item:
+
+```js
+{ label: "Configuration", slug: "configuration", attrs: { "data-parent-page": true } },
+```
+
+:::
+
 The plugin has no options. Everything is done in Starlight's own `sidebar` config.
 
 ## The marker
@@ -30,6 +40,11 @@ A parent page is the **first item** of a sidebar group, marked with `attrs: { "d
 - Groups can be at any depth, and a group can contain other groups with their own parent pages.
 
 If a marked item breaks these rules, the build fails with a message that names the plugin.
+
+## Ordinary pages
+
+An item is only made a parent page when `data-parent-page` is `true`. Leave the attribute out, or set it to `false`, and
+the item keeps Starlight's default behaviour. See [Plain Page](/examples/plain/) for an example.
 
 ## The group's label
 

@@ -3,7 +3,8 @@ import starlight from "@astrojs/starlight";
 import starlightParentPages from "@binary-infinity-dev/starlight-parent-pages";
 
 // This site is both the plugin's documentation and the fixture its browser tests run against.
-// The tests rely on the sidebar below: a parent page at the top level ("Configuration") and a nested one ("Fruit").
+// The tests rely on the sidebar below: a parent page at the top level ("Configuration"), a nested one ("Fruit") and
+// an ordinary item with the marker set to `false` ("Plain Page").
 export default defineConfig({
   integrations: [
     starlight({
@@ -29,7 +30,8 @@ export default defineConfig({
         {
           label: "Examples",
           items: [
-            { label: "Plain Page", slug: "examples/plain" },
+            // An explicit `false` is the same as leaving the attribute out: this stays an ordinary item.
+            { label: "Plain Page", slug: "examples/plain", attrs: { "data-parent-page": false } },
             {
               label: "Fruit",
               items: [

@@ -6,17 +6,19 @@
 an npm workspace: the published package is in `packages/starlight-parent-pages`, and `demo` is a Starlight site that is
 both the plugin's documentation and the fixture the browser tests run against.
 
-The npm name is `@binary-infinity-dev/starlight-parent-pages` (Shawn's npm org). The plugin's own name, in its log and
-error messages and in the repo, stays `starlight-parent-pages`.
+The npm name is `@binary-infinity-dev/starlight-parent-pages` (BamaPookie's npm org). The plugin's own name, in its log
+and error messages and in the repo, stays `starlight-parent-pages`.
 
-## Merging, `main` and Publishing — Shawn Only
+## Merging, `main` and Publishing — Owner Only
+
+The owner of this repository is BamaPookie. In a fork, read "the owner" as the owner of that fork.
 
 - **Never merge.** Do not merge a pull request, enable auto-merge, or merge any branch into `main`.
-- **Never push to `main`.** Work goes on a branch and reaches `main` only through a pull request that Shawn merges.
+- **Never push to `main`.** Work goes on a branch and reaches `main` only through a pull request that the owner merges.
 - **Never publish.** Do not run `npm publish` or `npm stage publish`, create a GitHub Release, push a tag or approve a
-  staged version. A release is Shawn's to make: he publishes a GitHub Release, `.github/workflows/release.yaml` stages
-  the version on npm, and he approves it there. Preparing a release (the version bump, on a pull request) is fine when
-  he asks for it.
+  staged version. A release is the owner's to make: the owner publishes a GitHub Release,
+  `.github/workflows/release.yaml` stages the version on npm, and the owner approves it there. Preparing a release (the
+  version bump, on a pull request) is fine when the owner asks for it.
 - **Report accurately.** Never write "I merged". If a PR is merged, say that it was merged on GitHub.
 
 ## Commands

@@ -20,6 +20,17 @@ describe("nestParentPages", () => {
     expect(nestParentPages(html)).toBe(html);
   });
 
+  test("treats a marker set to false as no marker, wherever the item is", () => {
+    const off = (href: string, label: string) => link(href, label, true).replace('="true"', '="false"');
+    const html = sidebar([
+      off("/a/", "A"),
+      group("G", [off("/b/", "B"), link("/c/", "C")]),
+      group("H", [link("/d/", "D"), off("/e/", "E")], 1),
+    ]);
+    expect(html).toContain('data-parent-page="false"');
+    expect(nestParentPages(html)).toBe(html);
+  });
+
   test("moves a marked first link in front of its group and hides the group label", () => {
     const html = sidebar([group("Fruit", [link("/fruit/", "Fruit", true), link("/fruit/apples/", "Apples")])]);
     expect(nestParentPages(html)).toBe(

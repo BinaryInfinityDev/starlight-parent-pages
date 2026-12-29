@@ -46,6 +46,9 @@ Then make a group in the `sidebar` config and mark its first item:
 The marked item must be the first item of its group, and the group must have at least one other item. Otherwise the
 build fails with a message that names the plugin.
 
+An item is only made a parent page when `data-parent-page` is `true`. Leave the attribute out, or set it to `false`, and
+the item keeps Starlight's default behaviour.
+
 The group's own `label` is required by Starlight. It is not shown; screen readers use it as the name of the caret.
 Putting the child pages in a folder named after the parent (`fruit.md`, `fruit/apples.md`) makes their addresses nest
 the same way.
