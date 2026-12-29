@@ -1,5 +1,5 @@
 {
-  "name": "starlight-parent-pages",
+  "name": "@binary-infinity-dev/starlight-parent-pages",
   "version": "0.1.0",
   "description": "Starlight plugin that lets a page be the parent of other pages in the sidebar.",
   "license": "MIT",
@@ -16,6 +16,9 @@
     "libs",
     "overrides"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "starlight",
     "starlight-plugin",

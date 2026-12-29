@@ -6,7 +6,7 @@ description: Install starlight-parent-pages and make a page the parent of other 
 ## Install
 
 ```sh
-npm install starlight-parent-pages
+npm install @binary-infinity-dev/starlight-parent-pages
 ```
 
 ## Add the plugin
@@ -15,7 +15,7 @@ npm install starlight-parent-pages
 // astro.config.mjs
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import starlightParentPages from "starlight-parent-pages";
+import starlightParentPages from "@binary-infinity-dev/starlight-parent-pages";
 
 export default defineConfig({
   integrations: [

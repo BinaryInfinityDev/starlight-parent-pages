@@ -8,7 +8,7 @@ be headed by a real page instead. The page's link takes the place of the heading
 ## Install
 
 ```sh
-npm install starlight-parent-pages
+npm install @binary-infinity-dev/starlight-parent-pages
 ```
 
 ## Use
@@ -18,7 +18,7 @@ Add the plugin in `astro.config.mjs`:
 ```js
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import starlightParentPages from "starlight-parent-pages";
+import starlightParentPages from "@binary-infinity-dev/starlight-parent-pages";
 
 export default defineConfig({
   integrations: [
@@ -79,7 +79,7 @@ sidebar in the plugin's component to get the same behaviour:
 ```astro
 ---
 import Default from "@astrojs/starlight/components/Sidebar.astro";
-import ParentPages from "starlight-parent-pages/components/ParentPages.astro";
+import ParentPages from "@binary-infinity-dev/starlight-parent-pages/components/ParentPages.astro";
 ---
 
 <ParentPages>

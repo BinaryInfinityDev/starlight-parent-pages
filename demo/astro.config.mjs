@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import starlightParentPages from "starlight-parent-pages";
+import starlightParentPages from "@binary-infinity-dev/starlight-parent-pages";
 
 // This site is both the plugin's documentation and the fixture its browser tests run against.
 // The tests rely on the sidebar below: a parent page at the top level ("Configuration") and a nested one ("Fruit").

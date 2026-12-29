@@ -12,7 +12,7 @@ To get parent pages with your own sidebar, wrap it in the plugin's `ParentPages`
 ---
 // src/components/Sidebar.astro
 import Default from "@astrojs/starlight/components/Sidebar.astro";
-import ParentPages from "starlight-parent-pages/components/ParentPages.astro";
+import ParentPages from "@binary-infinity-dev/starlight-parent-pages/components/ParentPages.astro";
 ---
 
 <ParentPages>

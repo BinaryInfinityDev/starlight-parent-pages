@@ -2,8 +2,8 @@
 
 A [Starlight](https://starlight.astro.build) plugin that lets a page be the parent of other pages in the sidebar.
 
-The package and its user documentation are in
-[`packages/starlight-parent-pages`](packages/starlight-parent-pages/README.md).
+The package is published to npm as `@binary-infinity-dev/starlight-parent-pages`. The package and its user documentation
+are in [`packages/starlight-parent-pages`](packages/starlight-parent-pages/README.md).
 
 ## Repository layout
 

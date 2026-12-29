@@ -6,6 +6,9 @@
 an npm workspace: the published package is in `packages/starlight-parent-pages`, and `demo` is a Starlight site that is
 both the plugin's documentation and the fixture the browser tests run against.
 
+The npm name is `@binary-infinity-dev/starlight-parent-pages` (Shawn's npm org). The plugin's own name, in its log and
+error messages and in the repo, stays `starlight-parent-pages`.
+
 ## Merging, `main` and Publishing — Shawn Only
 
 - **Never merge.** Do not merge a pull request, enable auto-merge, or merge any branch into `main`.

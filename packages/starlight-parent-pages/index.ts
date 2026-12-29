@@ -17,14 +17,14 @@ export default function starlightParentPages(): StarlightPlugin {
         if (config.components?.Sidebar) {
           logger.warn(
             "A `Sidebar` component override is already set, so starlight-parent-pages is not active. " +
-              "Remove that override, or wrap your sidebar in `starlight-parent-pages/components/ParentPages.astro`.",
+              "Remove that override, or wrap your sidebar in `@binary-infinity-dev/starlight-parent-pages/components/ParentPages.astro`.",
           );
           return;
         }
         updateConfig({
           components: {
             ...config.components,
-            Sidebar: "starlight-parent-pages/overrides/Sidebar.astro",
+            Sidebar: "@binary-infinity-dev/starlight-parent-pages/overrides/Sidebar.astro",
           },
         });
       },
