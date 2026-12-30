@@ -26,7 +26,7 @@ A parent page is the **first item** of a sidebar group, marked with `attrs: { "d
   label: "Configuration",
   items: [
     { label: "Configuration", slug: "configuration", attrs: { "data-parent-page": true } },
-    { label: "Behaviour", slug: "configuration/behaviour" },
+    { label: "Behavior", slug: "configuration/behavior" },
     { label: "Existing Sidebar Override", slug: "configuration/existing-override" },
   ],
 },
@@ -44,7 +44,7 @@ If a marked item breaks these rules, the build fails with a message that names t
 ## Ordinary pages
 
 An item is only made a parent page when `data-parent-page` is `true`. Leave the attribute out, or set it to `false`, and
-the item keeps Starlight's default behaviour. See [Plain Page](/examples/plain/) for an example.
+the item keeps Starlight's default behavior. See [Plain Page](/examples/plain/) for an example.
 
 ## The group's label
 

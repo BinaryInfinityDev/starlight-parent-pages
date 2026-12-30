@@ -31,17 +31,19 @@ The plugin moves the marked link out of the list and puts it in front of the `<d
 
 ```html
 <li class="parent-page">
-  <a href="/examples/fruit/" data-parent-page="true">Fruit</a>
+  <a href="/examples/fruit/" data-parent-page="true" class="sidebar-page large">Fruit</a>
   <details>
     <summary><span class="group-label sr-only">Fruit</span><svg class="caret" /></summary>
     <ul>
-      <li><a href="/examples/fruit/apples/">Apples</a></li>
+      <li><a href="/examples/fruit/apples/" class="sidebar-page">Apples</a></li>
     </ul>
   </details>
 </li>
 ```
 
-A few lines of CSS place the caret at the end of the link's row.
+The moved link gets `large`, the class Starlight gives a group's label, so a parent page looks like a heading. Every
+link in the sidebar gets `sidebar-page`. A few lines of CSS place the caret at the end of the link's row. See
+[Theming](/configuration/theming/) for how to style entries with these classes.
 
 ## Why the link is not inside the summary
 

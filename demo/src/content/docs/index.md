@@ -12,5 +12,5 @@ heading, and the other pages nest under it.
 Look at the sidebar of this site. **Configuration** and **Fruit** are both pages with pages under them.
 
 - [Getting Started](/getting-started/) shows how to install and use the plugin.
-- [Behaviour](/configuration/behaviour/) describes what each click does.
+- [Behavior](/configuration/behavior/) describes what each click does.
 - [How It Works](/how-it-works/) explains what the plugin changes and what it depends on.

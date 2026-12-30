@@ -1,5 +1,5 @@
 ---
-title: Behaviour
+title: Behavior
 description: What each click on a parent page and its caret does.
 ---
 
