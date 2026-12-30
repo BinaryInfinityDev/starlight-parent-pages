@@ -47,13 +47,13 @@ The marked item must be the first item of its group, and the group must have at 
 build fails with a message that names the plugin.
 
 An item is only made a parent page when `data-parent-page` is `true`. Leave the attribute out, or set it to `false`, and
-the item keeps Starlight's default behaviour.
+the item keeps Starlight's default behavior.
 
 The group's own `label` is required by Starlight. It is not shown; screen readers use it as the name of the caret.
 Putting the child pages in a folder named after the parent (`fruit.md`, `fruit/apples.md`) makes their addresses nest
 the same way.
 
-## Behaviour
+## Behavior
 
 - A click on the parent page opens it. The list under it stays as it was, open or closed.
 - A click on the parent page while you are already on it expands or collapses the list.
@@ -62,7 +62,7 @@ the same way.
 
 ## Theming
 
-The plugin sets no font, colour or decoration. A parent page looks like a heading because its link carries `large`, the
+The plugin sets no font, color or decoration. A parent page looks like a heading because its link carries `large`, the
 class Starlight gives a group's label. For your own CSS, the plugin adds two classes:
 
 - `sidebar-page` on every link that is an item of the sidebar: whatever opens a page.
@@ -96,7 +96,7 @@ quietly.
 ## Sites with their own Sidebar override
 
 If the site already sets its own `Sidebar` override, the plugin stays out of the way and logs a warning. Wrap that
-sidebar in the plugin's component to get the same behaviour:
+sidebar in the plugin's component to get the same behavior:
 
 ```astro
 ---

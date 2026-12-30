@@ -8,8 +8,8 @@ expands and collapses, and it is not a page.
 
 :::note
 
-This page keeps Starlight's default behaviour, because its sidebar item is not marked as a parent page. To keep the
-default behaviour for an item, leave the `data-parent-page` attribute out or set it to `false`:
+This page keeps Starlight's default behavior, because its sidebar item is not marked as a parent page. To keep the
+default behavior for an item, leave the `data-parent-page` attribute out or set it to `false`:
 
 ```js
 { label: "Plain Page", slug: "examples/plain" },

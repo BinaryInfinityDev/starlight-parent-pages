@@ -81,7 +81,7 @@ test.describe("theming", () => {
   /** The parts of an element's look that tell a heading from a page. */
   const look = (el: Element) => {
     const style = getComputedStyle(el);
-    return { size: style.fontSize, weight: style.fontWeight, colour: style.color };
+    return { size: style.fontSize, weight: style.fontWeight, color: style.color };
   };
   const examplesSummary = (page: Page) =>
     page.locator("nav.sidebar li:not(.parent-page) > details > summary", { hasText: "Examples" });

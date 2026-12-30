@@ -28,7 +28,7 @@ const html = nestParentPages(await Astro.slots.render("default"));
 </script>
 
 <style is:global>
-  /* Layout only: the plugin sets no font, colour or decoration. A parent page looks like a heading because its link
+  /* Layout only: the plugin sets no font, color or decoration. A parent page looks like a heading because its link
      carries Starlight's own `large` class (see libs/nest-parent-pages.ts).
      Every selector is wrapped in :where(), which gives it no specificity, so any rule in a site's own CSS wins. */
 
@@ -51,7 +51,7 @@ const html = nestParentPages(await Astro.slots.render("default"));
     padding-block: 0;
     font-size: var(--sl-text-lg);
   }
-  /* On the current page the link has a filled background, so the caret takes the link's text colour. */
+  /* On the current page the link has a filled background, so the caret takes the link's text color. */
   :where(li.parent-page > a[aria-current="page"]) + :where(details) > :where(summary) {
     color: var(--sl-color-text-invert);
   }

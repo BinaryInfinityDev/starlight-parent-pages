@@ -3,7 +3,7 @@ title: Theming
 description: The classes starlight-parent-pages adds to the sidebar, and how to style entries with them.
 ---
 
-The plugin sets no font, colour or decoration of its own. It leaves the sidebar's look to Starlight and to your site's
+The plugin sets no font, color or decoration of its own. It leaves the sidebar's look to Starlight and to your site's
 CSS, and adds two classes for that CSS to use.
 
 ## What a parent page looks like
@@ -41,7 +41,7 @@ listed in Starlight's [`customCss`](https://starlight.astro.build/reference/conf
 }
 ```
 
-To give parent pages a colour of their own instead:
+To give parent pages a color of their own instead:
 
 ```css
 .parent-page > .sidebar-page:not([aria-current="page"]) {
