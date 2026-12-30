@@ -28,34 +28,35 @@ const html = nestParentPages(await Astro.slots.render("default"));
 </script>
 
 <style is:global>
+  /* Layout only: the plugin sets no font, colour or decoration. A parent page looks like a heading because its link
+     carries Starlight's own `large` class (see libs/nest-parent-pages.ts).
+     Every selector is wrapped in :where(), which gives it no specificity, so any rule in a site's own CSS wins. */
+
   /* The parent page's link fills the row. The <summary>, now only the caret, sits over the end of that row. */
-  li.parent-page {
+  :where(li.parent-page) {
     position: relative;
   }
-  li.parent-page > a {
+  /* The row of a group heading: 0.2em above and below, where a plain link has 0.3em. */
+  :where(li.parent-page) > :where(a) {
+    padding-block: 0.2em;
     padding-inline-end: calc(1.25rem + 2 * var(--sl-sidebar-item-padding-inline));
   }
-  li.parent-page > details > summary {
+  :where(li.parent-page > details) > :where(summary) {
     position: absolute;
     inset-block-start: 0;
     inset-inline-end: 0;
     box-sizing: border-box;
-    /* As tall as a one-line link: line-height 1.4 plus 0.3em of padding above and below. */
-    height: 2em;
+    /* As tall as a one-line heading: line-height 1.4 plus 0.2em of padding above and below, at a heading's size. */
+    height: 1.8em;
     padding-block: 0;
-  }
-  li.parent-page > a.large + details > summary {
     font-size: var(--sl-text-lg);
   }
   /* On the current page the link has a filled background, so the caret takes the link's text colour. */
-  li.parent-page > a[aria-current="page"] + details > summary {
+  :where(li.parent-page > a[aria-current="page"]) + :where(details) > :where(summary) {
     color: var(--sl-color-text-invert);
   }
   @media (min-width: 50rem) {
-    li.parent-page > details > summary {
-      font-size: var(--sl-text-sm);
-    }
-    li.parent-page > a.large + details > summary {
+    :where(li.parent-page > details) > :where(summary) {
       font-size: var(--sl-text-base);
     }
   }

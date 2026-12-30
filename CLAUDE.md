@@ -42,9 +42,13 @@ Releasing is described in `README.md` ("Releasing"). npm identifies the release 
 - `components/ParentPages.astro` renders its slot to HTML, passes it through `libs/nest-parent-pages.ts`, and adds the
   click script and the CSS.
 - `libs/nest-parent-pages.ts` moves each link marked `data-parent-page` out of its list and in front of the group's
-  `<details>`. It throws when the markup does not have the expected shape.
+  `<details>`. It throws when the markup does not have the expected shape. It also adds the two theming classes:
+  `parent-page` on that group's `<li>` and `sidebar-page` on every sidebar link.
 
-The plugin must not copy Starlight's sidebar markup or styles. It only rearranges what Starlight renders.
+The plugin must not copy Starlight's sidebar markup or styles. It only rearranges what Starlight renders. It sets no
+font, colour or decoration: a parent page looks like a heading through Starlight's own `large` class, and anything more
+is for a site's CSS, through the two classes. The plugin's CSS is layout only, with `:where()` selectors so that a
+site's rules win.
 
 ## Rules for Changes
 

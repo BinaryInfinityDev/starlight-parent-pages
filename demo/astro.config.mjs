@@ -24,6 +24,7 @@ export default defineConfig({
           items: [
             { label: "Configuration", slug: "configuration", attrs: { "data-parent-page": true } },
             { label: "Behaviour", slug: "configuration/behaviour" },
+            { label: "Theming", slug: "configuration/theming" },
             { label: "Existing Sidebar Override", slug: "configuration/existing-override" },
           ],
         },

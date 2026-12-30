@@ -77,6 +77,61 @@ test.describe("structure", () => {
   });
 });
 
+test.describe("theming", () => {
+  /** The parts of an element's look that tell a heading from a page. */
+  const look = (el: Element) => {
+    const style = getComputedStyle(el);
+    return { size: style.fontSize, weight: style.fontWeight, colour: style.color };
+  };
+  const examplesSummary = (page: Page) =>
+    page.locator("nav.sidebar li:not(.parent-page) > details > summary", { hasText: "Examples" });
+
+  test("every link in the sidebar's lists has the page class, and no other link does", async ({ page }) => {
+    await page.goto(OTHER);
+    const inLists = page.locator("nav.sidebar ul.top-level a");
+    expect(await inLists.count()).toBeGreaterThan(5);
+    await expect(page.locator("nav.sidebar ul.top-level a:not(.sidebar-page)")).toHaveCount(0);
+    await expect(page.locator(".sidebar-page")).toHaveCount(await inLists.count());
+    // The demo has a GitHub link in the header and in the phone menu's footer.
+    await expect(page.locator('a[href^="https://github.com/"]').first()).not.toHaveClass(/sidebar-page/);
+  });
+
+  test("a parent page looks like a group heading at any depth, and a plain page does not", async ({ page }) => {
+    await page.goto(OTHER);
+    const heading = await examplesSummary(page).locator(".group-label span").evaluate(look);
+    expect(await parent(page, FRUIT).link.evaluate(look)).toEqual(heading);
+    expect(await parent(page, CONFIGURATION).link.evaluate(look)).toEqual(heading);
+    expect(await sidebarLink(page, PLAIN).evaluate(look)).not.toEqual(heading);
+  });
+
+  test("a parent page's row is as tall as a group heading's", async ({ page }) => {
+    await page.goto(OTHER);
+    const heading = (await examplesSummary(page).boundingBox())!;
+    const fruit = (await parent(page, FRUIT).link.boundingBox())!;
+    expect(Math.abs(fruit.height - heading.height)).toBeLessThan(0.75);
+  });
+
+  test("a site's CSS can style pages and parent pages through the classes", async ({ page }) => {
+    await page.goto(OTHER);
+    await page.addStyleTag({
+      content: `
+        .sidebar-page { text-decoration: underline; }
+        .parent-page > .sidebar-page { padding-block: 0.5em; }`,
+    });
+    const line = (el: Element) => getComputedStyle(el).textDecorationLine;
+    expect(await parent(page, FRUIT).link.evaluate(line)).toBe("underline");
+    expect(await sidebarLink(page, PLAIN).evaluate(line)).toBe("underline");
+    expect(await examplesSummary(page).locator(".group-label span").evaluate(line)).toBe("none");
+    // One class is enough to replace the plugin's own rule for the row.
+    expect(await parent(page, FRUIT).link.evaluate((el) => getComputedStyle(el).paddingBlockStart)).not.toBe(
+      await sidebarLink(page, PLAIN).evaluate((el) => getComputedStyle(el).paddingBlockStart),
+    );
+    const fruit = await parent(page, FRUIT).link.evaluate((el) => parseFloat(getComputedStyle(el).paddingBlockStart));
+    const size = await parent(page, FRUIT).link.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(fruit).toBeCloseTo(size * 0.5, 1);
+  });
+});
+
 test.describe("clicks", () => {
   test("clicking a parent page from another page opens it and leaves an open list open", async ({ page }) => {
     await page.goto(OTHER);

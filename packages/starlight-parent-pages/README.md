@@ -60,6 +60,25 @@ the same way.
 - A click on the caret always expands or collapses the list.
 - Previous and next links, search and the remembered open/closed state work as in stock Starlight.
 
+## Theming
+
+The plugin sets no font, colour or decoration. A parent page looks like a heading because its link carries `large`, the
+class Starlight gives a group's label. For your own CSS, the plugin adds two classes:
+
+- `sidebar-page` on every link that is an item of the sidebar: whatever opens a page.
+- `parent-page` on the `<li>` of a group headed by a parent page.
+
+For example, to underline every entry that opens a page, so that a parent page reads as an underlined heading:
+
+```css
+.sidebar-page {
+  text-decoration: underline;
+}
+```
+
+`.parent-page > .sidebar-page` selects parent pages only, and `:not(.parent-page) > .sidebar-page` plain pages only. The
+plugin's own CSS is layout only and has no specificity, so a rule of yours that names one of these classes replaces it.
+
 ## How it works
 
 The plugin sets Starlight's `Sidebar` component override to a wrapper around Starlight's own sidebar. The wrapper
